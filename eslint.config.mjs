@@ -1,27 +1,20 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import { defineConfig } from 'eslint/config';
 
-export default [
+export default defineConfig([
   {
-    ignores: ['node_modules/**', 'coverage/**', 'dist/**', 'build/**'],
+    files: ['**/*.{js,mjs,cjs}'],
+    plugins: { js },
+    extends: ['js/recommended'],
+    rules: { 'prefer-const': 'error' },
   },
-  js.configs.recommended,
   {
-    files: ['**/*.js', '**/*.cjs'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'commonjs',
-      globals: {
-        ...globals.node,
-        ...globals.jest,
-      },
-    },
-    rules: {
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      'no-console': 'off',
-      eqeqeq: 'error',
-      curly: 'error',
-      'prefer-const': 'error',
-    },
+    files: ['src/**/*.js', 'drizzle.config.js'],
+    languageOptions: { globals: globals.node, sourceType: 'commonjs' },
   },
-];
+  {
+    files: ['public/**/*.js'],
+    languageOptions: { globals: globals.browser },
+  },
+]);
