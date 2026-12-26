@@ -1,32 +1,10 @@
-# Dependencies
 node_modules
-
-# Git and GitHub files
 .git
+
 .gitignore
 .github
-
-# CI / container files
-Dockerfile
-.dockerignore
-
-# Test and build output
-coverage
-dist
-build
-
-# Logs and environment files
-*.log
-npm-debug.log*
-.env
-.env.*
-
-# Editor and OS files
-.vscode
-.idea
-.DS_Store
-
-# Prettier / ESLint config (not needed at runtime)
-.prettierrc
 .prettierignore
+.prettierrc
 eslint.config.mjs
+
+.env
